@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Book Recommender</title>
+    <link rel="stylesheet" href="styles.css?v=2">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar" aria-label="Reading overview">
+        <div>
+          <p class="eyebrow">Data-driven discovery</p>
+          <h1>AI Book Recommender</h1>
+          <p class="intro">Track your personal reading system, save ratings and notes, and get local recommendations based on your taste.</p>
+        </div>
+        <div class="goal-card">
+          <label for="goalInput">Books this year</label>
+          <div class="goal-row">
+            <strong id="goalProgress">0 / 24</strong>
+            <input id="goalInput" type="number" min="1" max="365" value="24" aria-label="Annual reading goal">
+          </div>
+          <div class="meter" aria-hidden="true"><span id="goalMeter"></span></div>
+          <p id="goalPace" class="subtle">Add your first book to calculate pace.</p>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel add-panel">
+          <div class="panel-heading">
+            <h2>Add a Book</h2>
+            <p>Build your taste profile one finished book at a time.</p>
+          </div>
+          <form id="bookForm" class="book-form">
+            <label>
+              Title
+              <input id="title" type="text" placeholder="Atomic Habits" required>
+            </label>
+            <label>
+              Author
+              <input id="author" type="text" placeholder="James Clear" required>
+            </label>
+            <div class="two-col">
+              <label>
+                Rating
+                <input id="rating" type="number" min="1" max="5" step="0.1" value="4.8" required>
+              </label>
+              <label>
+                Finished
+                <select id="finishedStatus" required>
+                  <option value="true">Yes</option>
+                  <option value="false">No</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              Finish date
+              <input id="finished" type="date">
+            </label>
+            <label>
+              Genre
+              <select id="genre" required>
+                <option>Self-Help</option>
+                <option>Fiction</option>
+                <option>Finance</option>
+                <option>Motivation</option>
+                <option>Productivity</option>
+                <option>Programming</option>
+                <option>Computer Science</option>
+                <option>Dystopian Fiction</option>
+                <option>Classic Fiction</option>
+                <option>Lifestyle</option>
+                <option>Fantasy</option>
+                <option>Personal Development</option>
+              </select>
+            </label>
+            <label>
+              Notes
+              <textarea id="notes" rows="4" placeholder="What worked for you? Habits, money, focus, coding, mindset, story, purpose..."></textarea>
+            </label>
+            <button class="primary-btn" type="submit">Add book</button>
+          </form>
+        </aside>
+
+        <section class="main-grid">
+          <section class="panel recommendations-panel">
+            <div class="panel-heading with-action">
+              <div>
+                <h2>Recommendations</h2>
+                <p id="recommendationSummary">Add ratings to tune the engine.</p>
+              </div>
+              <button id="refreshRecommendations" class="icon-btn" type="button" title="Refresh recommendations" aria-label="Refresh recommendations">&#8635;</button>
+            </div>
+            <div id="recommendations" class="recommendations"></div>
+          </section>
+
+          <section class="stats-row">
+            <article class="stat-box">
+              <span>Total read</span>
+              <strong id="totalRead">0</strong>
+            </article>
+            <article class="stat-box">
+              <span>Average rating</span>
+              <strong id="avgRating">0.0</strong>
+            </article>
+            <article class="stat-box">
+              <span>Current streak</span>
+              <strong id="streak">0 days</strong>
+            </article>
+            <article class="stat-box">
+              <span>Monthly pace</span>
+              <strong id="pace">0.0</strong>
+            </article>
+          </section>
+
+          <section class="panel log-panel">
+            <div class="panel-heading with-action">
+              <div>
+                <h2>Reading Log</h2>
+                <p id="logSummary">Your books stay in this browser.</p>
+              </div>
+              <button id="exportCsv" class="secondary-btn" type="button">Export CSV</button>
+            </div>
+            <div class="filter-bar">
+              <input id="searchBooks" type="search" placeholder="Search title, author, notes">
+              <select id="genreFilter" aria-label="Filter by genre">
+                <option value="All">All genres</option>
+              </select>
+              <select id="sortBooks" aria-label="Sort books">
+                <option value="date-desc">Newest first</option>
+                <option value="rating-desc">Highest rated</option>
+                <option value="title-asc">Title A-Z</option>
+              </select>
+            </div>
+            <div id="bookList" class="book-list"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <template id="bookTemplate">
+      <article class="book-item">
+        <div>
+          <h3></h3>
+          <p class="book-meta"></p>
+          <p class="book-notes"></p>
+        </div>
+        <div class="book-actions">
+          <span class="rating-pill"></span>
+          <button type="button" class="delete-btn" aria-label="Delete book">&times;</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js?v=2"></script>
+  </body>
+</html>
